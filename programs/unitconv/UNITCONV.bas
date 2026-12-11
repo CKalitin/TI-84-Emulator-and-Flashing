@@ -141,11 +141,18 @@ Disp "="
 Disp ʟUCV(7),sub(Str9,ʟUCV(3)(ʟUCV(5)-1)+3+(ʟUCV(5)≥10),ʟUCV(3)-3-(ʟUCV(5)≥10))
 Stop
 Lbl K
+Menu("CONSTANTS","G, GC, AIR M",KG,"R, SI UNITS",KR,"R, US UNITS",KU,"BACK",M3)
+Lbl KG
 ClrHome
-Disp "G=9.80665 M/S2"," =32.174 FT/S2","GC=32.174","  LBM*FT/LBF/S2","AIR M=28.97","  G/MOL"
-Pause 
+Disp "G=9.80665 M/S2"," =32.174 FT/S2","GC=32.174","LBM*FT/(LBF*S2)","AIR=28.97 G/MOL"
+Stop
+Lbl KR
 ClrHome
-Disp "GAS CONSTANT R","8.31446 J/MOL/K",".082057 L*ATM","  /(MOL*K)","10.7316 PSI*FT3","  /(LBMOL*R)"
+Disp "R=8.31446","  J/(MOL*K)","R=.082057","  L*ATM/(MOL*K)"
+Stop
+Lbl KU
+ClrHome
+Disp "R=10.7316","  PSI*FT3","  /(LBMOL*R)","R=1.98588","  BTU/(LBMOL*R)"
 Stop
 Lbl X
 ClrHome

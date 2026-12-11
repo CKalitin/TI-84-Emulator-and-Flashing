@@ -6,6 +6,7 @@ so they don't depend on the factors in gen_unitconv.py.
 """
 from ti84emu import decode_list, T_LIST
 
+
 # (page, item) for each category in the menus
 CAT = {"VISCOSITY": (1, 1), "LENGTH": (1, 2), "AREA": (1, 3), "VOLUME": (1, 4),
        "VOL FLOW": (1, 5), "MASS": (1, 6), "MASS FLOW": (2, 1), "MOLES": (2, 2),
@@ -159,21 +160,36 @@ def test_negative_temperature(calc):
     assert abs(got + 40) < 1e-9, (got, screen)
 
 
-def test_constants_pages(calc):
+def open_constants(calc, item):
     calc.run_program("UNITCONV", settle=0.5)
-    calc.press("K7")
+    for k in ("K7", "K7", "K6", "K%d" % item):   # MORE, MORE, CONSTANTS, item
+        calc.press(k)
+        calc.run(1.0)
     calc.run(1.0)
-    calc.press("K7")
-    calc.run(1.0)
-    calc.press("K6")               # CONSTANTS
-    calc.run(1.5)
     s = calc.text()
     assert calc.error() is None, s
-    assert s[0].startswith("G=9.80665"), s
-    calc.press("ENTER")
-    calc.run(1.5)
-    s = calc.text()
-    assert s[0].startswith("GAS CONSTANT R"), s
+    return s
+
+
+def test_constants_g(calc):
+    s = open_constants(calc, 1)
+    assert s[:5] == ["G=9.80665 M/S2", " =32.174 FT/S2", "GC=32.174", "LBM*FT/(LBF*S2)",
+                     "AIR=28.97 G/MOL"], s
+
+
+def test_constants_r_si(calc):
+    s = open_constants(calc, 2)
+    assert s[:4] == ["R=8.31446", "  J/(MOL*K)", "R=.082057", "  L*ATM/(MOL*K)"], s
+
+
+def test_constants_r_us(calc):
+    s = open_constants(calc, 3)
+    assert s[:5] == ["R=10.7316", "  PSI*FT3", "  /(LBMOL*R)", "R=1.98588", "  BTU/(LBMOL*R)"], s
+
+
+def test_constants_back(calc):
+    s = open_constants(calc, 4)
+    assert s[0].strip() == "UNITS 3/3", s
 
 
 def test_quit(calc):

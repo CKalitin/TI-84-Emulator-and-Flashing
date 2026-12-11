@@ -142,19 +142,29 @@ def build():
         'Disp "="',
         "Disp ʟUCV(7),sub(Str9,ʟUCV(3)(ʟUCV(5)-1)+3+(ʟUCV(5)≥10),ʟUCV(3)-3-(ʟUCV(5)≥10))",
         "Stop",
+        # constants: one screen each (at most 5 lines: a 6-line screen plus "Done" and the
+        # cursor fills the LCD, and the emulator then shows it shifted 2 px with the top
+        # line cut off), picked from a menu instead of Pause pages
         "Lbl K",
+        'Menu("CONSTANTS","G, GC, AIR M",KG,"R, SI UNITS",KR,"R, US UNITS",KU,"BACK",M3)',
+        "Lbl KG",
         "ClrHome",
-        'Disp "G=9.80665 M/S2"," =32.174 FT/S2","GC=32.174","  LBM*FT/LBF/S2","AIR M=28.97","  G/MOL"',
-        "Pause ",
+        'Disp "G=9.80665 M/S2"," =32.174 FT/S2","GC=32.174","LBM*FT/(LBF*S2)","AIR=28.97 G/MOL"',
+        "Stop",
+        "Lbl KR",
         "ClrHome",
-        'Disp "GAS CONSTANT R","8.31446 J/MOL/K",".082057 L*ATM","  /(MOL*K)","10.7316 PSI*FT3","  /(LBMOL*R)"',
+        'Disp "R=8.31446","  J/(MOL*K)","R=.082057","  L*ATM/(MOL*K)"',
+        "Stop",
+        "Lbl KU",
+        "ClrHome",
+        'Disp "R=10.7316","  PSI*FT3","  /(LBMOL*R)","R=1.98588","  BTU/(LBMOL*R)"',
         "Stop",
         "Lbl X",
         "ClrHome",
     ]
     for line in L:
         for lit in line.split('"')[1::2]:
-            assert len(lit) != 16 or "Str9" in line, ("16-char Disp wraps", lit)
+            assert len(lit) <= 15 or "Str9" in line, ("Disp text over 15 chars wraps", lit)
     return "\n".join(L) + "\n"
 
 

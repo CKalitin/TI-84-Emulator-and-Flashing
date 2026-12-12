@@ -2,7 +2,7 @@
 
 Any-to-any conversion within a category, built from the unit table in the CHBE 344
 study guide appendix ("Units, conversions and constants"). Edit the table in
-`gen_unitconv.py`, then run `venv/bin/python programs/unitconv/gen_unitconv.py` to rewrite
+`gen_unitconv.py`, then run `venv/bin/python programs/chbe344/unitconv/gen_unitconv.py` to rewrite
 `UNITCONV.bas`. Don't hand-edit the .bas.
 
 ## Use
@@ -30,7 +30,7 @@ Only its own: lists `ʟUC` (factors) and `ʟUCV` (category, count, width, from, 
 result; the last result is `ʟUCV(7)`), and strings `Str9` (unit table) and `Str0` (input).
 
 ## Tests
-`./ti84 test programs/unitconv`: 12 tests, including 45 conversions checked against the
+`./ti84 test programs/chbe344/unitconv`: 12 tests, including 45 conversions checked against the
 values printed on the sheet. Screens are kept to 5 lines or fewer: a full screen
 (6 Disp lines, `Done` and the cursor) showed the LCD shifted by 2 px in the emulator,
 with the top line cut off.

@@ -1,4 +1,4 @@
-"""Emulator tests for BENDING (unsymmetrical bending).  Run: ./ti84 test programs/bending
+"""Emulator tests for BENDING (unsymmetrical bending).  Run: ./ti84 test programs/mech360/bending
 
 Worked example: MECH 360 L6 L-channel (Ix 807760, Iy 387760, Ixy 323080 mm^4,
 Mx = -100, My = 100 N*m, centroid (11.54, 21.54), points A(-5,-5) B(55,5) D(-5,65)).

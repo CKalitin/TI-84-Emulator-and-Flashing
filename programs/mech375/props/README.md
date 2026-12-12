@@ -65,7 +65,7 @@ data or the generator and rerun it.
 
 ## Tests
 
-`./ti84 test programs/props` (inside the TI-84 pipeline repo) runs 20 emulator tests:
+`./ti84 test programs/mech375/props` (inside the TI-84 pipeline repo) runs 20 emulator tests:
 - hand-computed golden values (oil, water, air);
 - sweeps of every stored variable against plain-Python interpolation, including chunk boundaries and both table ends;
 - exact table rows;

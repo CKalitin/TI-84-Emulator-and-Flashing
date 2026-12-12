@@ -1,4 +1,4 @@
-"""Emulator tests for UNITCONV (CHBE 344 unit converter).  Run: ./ti84 test programs/unitconv
+"""Emulator tests for UNITCONV (CHBE 344 unit converter).  Run: ./ti84 test programs/chbe344/unitconv
 
 Expected values are the ones printed in the CHBE 344 study guide appendix
 ("Units, conversions and constants"), checked to the sheet's 3-4 significant figures,

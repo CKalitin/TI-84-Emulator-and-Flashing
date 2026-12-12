@@ -1,4 +1,4 @@
-"""Emulator tests for STRESS.  Run: ./ti84 test programs/stress"""
+"""Emulator tests for STRESS.  Run: ./ti84 test programs/mech360/stress"""
 import math
 
 from ti84emu import matrix_data, decode_matrix, decode_real, tifloat_encode, T_MATRIX, T_REAL

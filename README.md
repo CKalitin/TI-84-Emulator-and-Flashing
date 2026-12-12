@@ -7,8 +7,8 @@ All from the command line, so an LLM can drive the whole loop on its own.
 ## For humans (quick start)
 
 ```bash
-./ti84 test programs/trace            # run TRACE's tests in the emulator
-./ti84 flash programs/trace/TRACE.bas # put it on the calculator
+./ti84 test programs/mech360/trace            # run TRACE's tests in the emulator
+./ti84 flash programs/mech360/trace/TRACE.bas # put it on the calculator
 ./ti84 hw run TRACE -i A              # run it on the calculator, print its screen
 ./ti84 hw screen out/now.png          # screenshot the calculator right now
 ```
@@ -26,23 +26,23 @@ Screenshots and test failures go to `out/`.
 
 ### The loop (follow this exactly)
 
-1. **Write** `programs/<name>/<NAME>.bas`. The file name is the on-calc program name
+1. **Write** `programs/<class>/<name>/<NAME>.bas`. The file name is the on-calc program name
    (1–8 chars, A–Z/0–9, starting with a letter). Syntax is the
    [tivars](https://github.com/TI-Toolkit/tivars_lib_py) text form (see *Source syntax*).
-2. **Write tests** in `programs/<name>/test_*.py` (see *Test API*). Before writing code,
+2. **Write tests** in `programs/<class>/<name>/test_*.py` (see *Test API*). Before writing code,
    cover the normal case, edge cases (1×1, negatives, decimals), invalid input, and any
    variables that already exist on the calculator.
-3. **`./ti84 test programs/<name>`** builds every `.bas` in the folder, lints it, then
+3. **`./ti84 test programs/<class>/<name>`** builds every `.bas` in the folder, lints it, then
    runs each `test_*` function on a freshly booted emulator with the programs already
    loaded. On failure you get:
    - the OCR'd screen (8 lines × 16 chars),
    - `out/FAIL_<test>.png` (open it with your image-reading tool when the text isn't enough),
    - on an `ERR:` screen, the **Goto** view with `^` under the token that caused the error.
    Iterate until everything is green. `-k substr` runs a subset.
-4. **`./ti84 run programs/<name>/<NAME>.bas -i INPUT -i INPUT2`** runs it once,
+4. **`./ti84 run programs/<class>/<name>/<NAME>.bas -i INPUT -i INPUT2`** runs it once,
    ad hoc, and prints the screen. Use it for exploring and for checking how the OS
    behaves before you write an assertion.
-5. **`./ti84 flash programs/<name>/<NAME>.bas`** sends it to the calculator (via `tilp`).
+5. **`./ti84 flash programs/<class>/<name>/<NAME>.bas`** sends it to the calculator (via `tilp`).
    Optionally confirm with `./ti84 hw get program NAME`: the bytes must equal the built `.8xp`.
 6. **`./ti84 hw run NAME -i INPUT`** runs it on the real calculator with remote
    keypresses, then screenshots and OCRs the real LCD (`out/HW_<NAME>.png`).
@@ -137,7 +137,7 @@ These each caused real failures. The linter (`harness/tibasic.py`) catches the f
 
 ```
 ti84                     CLI (runs with venv/bin/python)
-programs/<name>/         <NAME>.bas + test_*.py  (built .8xp lands here, gitignored)
+programs/<class>/<name>/ <NAME>.bas + test_*.py, sorted by class/purpose (mech360/, chbe344/, mech375/); built .8xp lands here, gitignored
 harness/
   tihl.c, config.h       C shim exposing the TilEm core (keys, link port, LCD) to Python
   build.sh → libtihl.so  compiles vendor/tilem-2.0/emu/*.c + tihl.c
@@ -185,7 +185,7 @@ the OCR font so it matches your OS version:
 
 ```bash
 venv/bin/python harness/ocr.py
-./ti84 test programs/trace          # should be all PASS
+./ti84 test programs/mech360/trace          # should be all PASS
 ```
 
 ## Troubleshooting

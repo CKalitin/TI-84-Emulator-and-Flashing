@@ -1,4 +1,4 @@
-"""Emulator tests for AREAMOM.  Run: ./ti84 test programs/areamom
+"""Emulator tests for AREAMOM.  Run: ./ti84 test programs/mech360/areamom
 
 Reference numbers come from MECH 360 L5 §4 / L6 §3 (L-channel) and L5 §5
 (Z section). Everything else is checked against `reference()` below, which

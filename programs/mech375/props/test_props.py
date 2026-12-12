@@ -1,4 +1,4 @@
-"""Emulator tests for PROPS (MECH 375 handout property tables).  Run: ./ti84 test programs/props
+"""Emulator tests for PROPS (MECH 375 handout property tables).  Run: ./ti84 test programs/mech375/props
 
 GOLDEN values were interpolated by hand from the handout tables during tutoring
 (independent of air.txt/water.txt/oil.txt).  The sweep tests compare every stored

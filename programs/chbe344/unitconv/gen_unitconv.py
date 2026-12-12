@@ -1,4 +1,4 @@
-"""Generate UNITCONV.bas from the unit table below.  Run: venv/bin/python programs/unitconv/gen_unitconv.py
+"""Generate UNITCONV.bas from the unit table below.  Run: venv/bin/python programs/chbe344/unitconv/gen_unitconv.py
 
 Units come from the CHBE 344 study guide appendix "Units, conversions and constants",
 plus a few neighbours used in the course (mass flow, moles, kW, kcal).  Every factor is

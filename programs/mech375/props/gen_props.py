@@ -1,5 +1,5 @@
 """Generate PROPS.bas from the handout tables in air.txt, water.txt, oil.txt.
-Run: venv/bin/python programs/props/gen_props.py
+Run: venv/bin/python programs/mech375/props/gen_props.py
 
 PROPS linearly interpolates the MECH 375 final-exam handout property tables
 (air at 1 atm p.9, saturated water p.10, unused engine oil p.10) and shows every

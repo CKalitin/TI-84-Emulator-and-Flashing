@@ -1,4 +1,4 @@
-"""Emulator tests for INVAR.  Run: ./ti84 test programs/invar
+"""Emulator tests for INVAR.  Run: ./ti84 test programs/mech360/invar
 
 INVAR takes a stress tensor stored in a matrix [A]..[J] (3×3, or 2×2 for plane
 stress) and shows I1, I2, I3, J2, J3 right-aligned like AREAMOM. Expected values

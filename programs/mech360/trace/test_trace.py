@@ -1,4 +1,4 @@
-"""Emulator tests for TRACE.  Run: ./ti84 test programs/trace"""
+"""Emulator tests for TRACE.  Run: ./ti84 test programs/mech360/trace"""
 from ti84emu import matrix_data, T_MATRIX, T_REAL, tifloat_encode
 
 MAT = {c: bytes([0x5C, i]) for i, c in enumerate("ABCDEFGHIJ")}
